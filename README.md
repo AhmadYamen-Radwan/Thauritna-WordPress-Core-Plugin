@@ -1,0 +1,1 @@
+# Thauritna-WordPress-Core-Plugin
