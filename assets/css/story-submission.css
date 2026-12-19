@@ -1,0 +1,79 @@
+.thauritna-story-submission-status {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 99999;
+
+    width: min(400px, calc(100% - 48px));
+    padding: 20px 48px 20px 20px;
+
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+
+    animation: notice-enter 0.35s ease-out;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Success notification */
+.thauritna-story-submission-status[role="status"] {
+    background: #1f5138;
+    color: #ffffff;
+}
+
+/* Error notification */
+.thauritna-story-submission-status[role="alert"] {
+    background: #7a2929;
+    color: #ffffff;
+}
+
+/* Close button */
+.thauritna-notice-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+
+    border: none;
+    background: transparent;
+    color: inherit;
+
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Keyboard accessibility */
+.thauritna-notice-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Entrance animation */
+@keyframes notice-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Exit state, to be triggered by JavaScript */
+.thauritna-story-submission-status.is-hidden {
+    opacity: 0;
+    transform: translateY(-15px);
+    pointer-events: none;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .thauritna-story-submission-status {
+        animation: none;
+    }
+
+    .thauritna-story-submission-status.is-hidden {
+        transition: none;
+    }
+}

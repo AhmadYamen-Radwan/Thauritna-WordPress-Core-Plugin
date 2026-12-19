@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build Artifacts
+*.zip
+*.tar.gz
+dist/
+
+# Sensitive Files
+wp-config.php
+.env
+.env.*
+
+# Logs and temp
+*.log
+*.tmp
+*.bak
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
