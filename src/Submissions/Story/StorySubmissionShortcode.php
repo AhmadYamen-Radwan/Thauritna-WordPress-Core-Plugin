@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace Thauritna\Core\Submissions;
+namespace Thauritna\Core\Submissions\Story;
 
 
 final class StorySubmissionShortcode

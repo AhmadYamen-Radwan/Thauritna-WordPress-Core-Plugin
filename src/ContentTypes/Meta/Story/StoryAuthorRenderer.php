@@ -3,7 +3,7 @@
 declare(strict_types = 1);
 
 
-namespace Thauritna\Core\ContentTypes\Meta;
+namespace Thauritna\Core\ContentTypes\Meta\Story;
 
 final class StoryAuthorRenderer
 {
@@ -31,7 +31,7 @@ final class StoryAuthorRenderer
 				return $content;
 			}
 			$authorName = $this->storyAuthorDisplay->displayAuthorName($postId);
-			
+
 			return $content . '<p class="thauritna-story-author">By ' . esc_html($authorName) . '</p>';
 		}
 

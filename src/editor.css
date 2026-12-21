@@ -1,0 +1,11 @@
+.thauritna-editor-section {
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.thauritna-editor-section__title {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e1e1e;
+}

@@ -4,28 +4,11 @@ declare(strict_types = 1);
 
 namespace Thauritna\Core\Core;
 
-use Thauritna\Core\ContentTypes\CustomPostTypes;
-use Thauritna\Core\ContentTypes\Config\PostTypes;
-use Thauritna\Core\Submissions\StorySubmissionController;
-use Thauritna\Core\Submissions\StorySubmissionAssets;
-use Thauritna\Core\Submissions\StorySubmissionShortcode;
-use Thauritna\Core\ContentTypes\Meta\StoryMetaFields;
-use Thauritna\Core\ContentTypes\Meta\StoryAuthorRenderer;
-use Thauritna\Core\ContentTypes\Meta\StoryEventRenderer;
-use Thauritna\Core\ContentTypes\Meta\StoryEditorAssets;
-
 final class Plugin
 {
 
-	public function __construct(private CustomPostTypes $customPostTypes,
-	    private PostTypes $postTypeConfig,
-		private StorySubmissionController $submissionController,
-		private StorySubmissionAssets $storySubmissionAssets,
-		private StorySubmissionShortcode $submissionShortcode,
-		private StoryMetaFields $storyMetaFields,
-		private StoryAuthorRenderer $storyAuthorRenderer,
-		private StoryEventRenderer $storyEventRenderer,
-		private StoryEditorAssets $storyEditorAssets) {}
+    /** @var ServiceProviderInterface[] */
+	public function __construct(private array $providers) {}
 
 	/**
 	 * Register WordPress hooks.
@@ -37,18 +20,9 @@ final class Plugin
 			[$this, 'loadTextDomain']
 		);
 
-		add_action('init', function (): void {
-			$this->customPostTypes->registerPostTypes($this->postTypeConfig->getAll());
-			$this->storyMetaFields->register();
-		});
-
-		$this->submissionController->registerHooks();
-		$this->storySubmissionAssets->registerHooks();
-		$this->submissionShortcode->registerHooks();
-		$this->storyAuthorRenderer->registerHooks();
-		$this->storyEventRenderer->registerHooks();
-		$this->storyEditorAssets->registerHooks();
-
+		foreach($this->providers as $provider){
+		    $provider->register();
+		}
 	}
 
 	/**

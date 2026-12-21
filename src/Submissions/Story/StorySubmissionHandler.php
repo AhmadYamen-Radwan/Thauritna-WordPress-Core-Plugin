@@ -3,11 +3,12 @@
 declare(strict_types = 1);
 
 
-namespace Thauritna\Core\Submissions;
+namespace Thauritna\Core\Submissions\Story;
 
 use WP_Error;
+use DateTimeImmutable;
 
-final class SubmissionHandler
+final class StorySubmissionHandler
 {
 	public function submitStory(array $storyArgs): int | WP_Error
 	{
@@ -17,8 +18,8 @@ final class SubmissionHandler
 				'You must be logged in to submit a story'
 			);
 		}
-		
-		
+
+
 		/** We check for the items we need to perserve */
 		if(!isset($storyArgs['title'])){
 			return new WP_Error('missing_title', 'Error: Missing Title');
@@ -36,24 +37,34 @@ final class SubmissionHandler
 			return new WP_Error('empty_args', 'Empty Content or Title');
 		}
 
-		if(!is_string($storyArgs['event_date']) && $storyArgs['event_date'] !== null){
+		$eventDate = $storyArgs['event_date'] ?? null;
+		$eventLocation = $storyArgs['event_location'] ?? null;
+
+		if(!is_string($eventDate) && $eventDate !== null){
 			return new WP_Error('invalid_event_date', 'Error: Invalid Event Date');
 		}
 
-		if(!is_string($storyArgs['event_location']) && $storyArgs['event_location'] !== null){
+		if(!is_string($eventLocation) && $eventLocation !== null){
 			return new WP_Error('invalid_event_location', 'Error: Invalid Event Location');
 		}
 
 		$displayAuthor = $storyArgs['display_author'] ?? false;
-		if(!is_bool($storyArgs['display_author'])){
+		if(!is_bool($displayAuthor)){
 			return new WP_Error('invalid_display_author', 'Error: Invalid Display Author');
 		}
 
 		$title = sanitize_text_field($storyArgs['title']);
 		$content = wp_kses_post($storyArgs['content']);
-		$eventDate = $storyArgs['event_date'];
-		$eventLocation = $storyArgs['event_location'];
-		
+		$eventLocation = $eventLocation !== null ? sanitize_text_field($eventLocation) : null;
+
+		if($eventDate !== null && $eventDate !== ''){
+		    $date = DateTimeImmutable::createFromFormat('!Y-m-d', $eventDate);
+			$errors = DateTimeImmutable::getLastErrors();
+
+			if(!$date || ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) || $date->format('Y-m-d') !== $eventDate){
+			    return new WP_Error('invalid_event_date', 'Event date must be a valid date in Y-m-d format');
+			}
+		}
 
 		if(trim($title) === '' || trim($content) === '')
 		{
@@ -75,12 +86,12 @@ final class SubmissionHandler
 
 		if ($eventDate !== null && $eventDate !== ''){
 			update_post_meta(
-			$postId, 
+			$postId,
 			'_thauritna_event_date',
 			$eventDate
 			);
 		}
-		
+
 		if ($eventLocation !== null && $eventLocation !== ''){
 			update_post_meta(
 				$postId,

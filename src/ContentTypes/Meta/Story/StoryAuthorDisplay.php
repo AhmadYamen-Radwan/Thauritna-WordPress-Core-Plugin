@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace Thauritna\Core\ContentTypes\Meta;
+namespace Thauritna\Core\ContentTypes\Meta\Story;
 
 
 

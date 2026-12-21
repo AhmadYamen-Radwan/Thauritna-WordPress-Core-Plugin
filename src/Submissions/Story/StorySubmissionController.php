@@ -2,13 +2,13 @@
 
 declare(strict_types = 1);
 
-namespace Thauritna\Core\Submissions;
+namespace Thauritna\Core\Submissions\Story;
 
 use WP_Error;
 
 final class StorySubmissionController
 {
-	public function __construct(private SubmissionHandler $submissionHandler) {}
+	public function __construct(private StorySubmissionHandler $storySubmissionHandler) {}
 	public function handleSubmission(): void
 	{
 		if (! isset($_REQUEST['action']) || $_REQUEST['action'] !== 'thauritna_submit_story') {
@@ -56,8 +56,8 @@ final class StorySubmissionController
 			$event_location = null;
 		}
 
-		$result = $this->submissionHandler->submitStory(
-				['title' => $title, 
+		$result = $this->$storySubmissionHandler->submitStory(
+				['title' => $title,
 				 'content' => $content,
 				 'event_date' => $event_date,
 				 'event_location' => $event_location,

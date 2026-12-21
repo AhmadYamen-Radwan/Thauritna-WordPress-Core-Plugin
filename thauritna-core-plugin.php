@@ -37,22 +37,44 @@ require_once THAURITNA_CORE_PATH . 'vendor/autoload.php';
 
 $customPostTypes = new \Thauritna\Core\ContentTypes\CustomPostTypes();
 $postTypeConfig = new \Thauritna\Core\ContentTypes\Config\PostTypes();
-$submissionHandler = new \Thauritna\Core\Submissions\SubmissionHandler();
-$submissionController = new \Thauritna\Core\Submissions\StorySubmissionController($submissionHandler);
-$storySubmissionAssets = new \Thauritna\Core\Submissions\StorySubmissionAssets();
-$storySubmissionForm = new \Thauritna\Core\Submissions\StorySubmissionForm();
-$storySubmissionShortcode = new \Thauritna\Core\Submissions\StorySubmissionShortcode($storySubmissionForm);
 
-$storyMetaFields = new \Thauritna\Core\ContentTypes\Meta\StoryMetaFields();
-$storyAuthorDisplay = new \Thauritna\Core\ContentTypes\Meta\StoryAuthorDisplay();
-$storyAuthorRenderer = new \Thauritna\Core\ContentTypes\Meta\StoryAuthorRenderer($storyAuthorDisplay);
+$storySubmissionHandler = new \Thauritna\Core\Submissions\Story\StorySubmissionHandler();
+$storySubmissionController = new \Thauritna\Core\Submissions\Story\StorySubmissionController($storySubmissionHandler);
+$storySubmissionAssets = new \Thauritna\Core\Submissions\Story\StorySubmissionAssets();
+$storySubmissionForm = new \Thauritna\Core\Submissions\Story\StorySubmissionForm();
+$storySubmissionShortcode = new \Thauritna\Core\Submissions\Story\StorySubmissionShortcode($storySubmissionForm);
 
-$storyEventDisplay = new \Thauritna\Core\ContentTypes\Meta\StoryEventDisplay();
-$storyEventRenderer = new \Thauritna\Core\ContentTypes\Meta\StoryEventRenderer($storyEventDisplay);
-$storyEditorAssets = new \Thauritna\Core\ContentTypes\Meta\StoryEditorAssets();
+$storyMetaFields = new \Thauritna\Core\ContentTypes\Meta\Story\StoryMetaFields();
+$storyAuthorDisplay = new \Thauritna\Core\ContentTypes\Meta\Story\StoryAuthorDisplay();
+$storyAuthorRenderer = new \Thauritna\Core\ContentTypes\Meta\Story\StoryAuthorRenderer($storyAuthorDisplay);
 
-$plugin = new \Thauritna\Core\Core\Plugin($customPostTypes, $postTypeConfig, $submissionController, $storySubmissionAssets, $storySubmissionShortcode,
-	$storyMetaFields, $storyAuthorRenderer, $storyEventRenderer, $storyEditorAssets);
+$storyEventDisplay = new \Thauritna\Core\ContentTypes\Meta\Story\StoryEventDisplay();
+$storyEventRenderer = new \Thauritna\Core\ContentTypes\Meta\Story\StoryEventRenderer($storyEventDisplay);
+$storyEditorAssets = new \Thauritna\Core\ContentTypes\Meta\Story\StoryEditorAssets();
+
+$martyrMetaFields = new \Thauritna\Core\ContentTypes\Meta\Martyr\MartyrMetaFields();
+$missingPersonMetaFields = new \Thauritna\Core\ContentTypes\Meta\MissingPerson\MissingPersonMetaFields();
+
+$frontendServiceProvider = new \Thauritna\Core\Providers\FrontendServiceProvider($storyAuthorRenderer,
+                                                                                 $storyEventRenderer);
+
+$submissionsServiceProvider = new \Thauritna\Core\Providers\SubmissionsServiceProvider($storySubmissionController,
+                                                                                       $storySubmissionAssets,
+                                                                                       $storySubmissionShortcode);
+
+$contentTypesServiceProvider = new \Thauritna\Core\Providers\ContentTypesServiceProvider($customPostTypes,
+                                                                                         $postTypeConfig,
+                                                                                         $storyMetaFields,
+                                                                                         $storyEditorAssets,
+                                                                                         $martyrMetaFields,
+                                                                                         $missingPersonMetaFields);
+
+$plugin = new \Thauritna\Core\Core\Plugin([$contentTypesServiceProvider,
+                                           $frontendServiceProvider,
+                                           $submissionsServiceProvider,
+
+                                          ]);
+
 
 $plugin->registerHook();
 
