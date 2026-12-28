@@ -1,0 +1,95 @@
+
+.thauritna-martyr-submission {
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 36px;
+    background: #171717;
+    color: #f6f2ea;
+    border: 1px solid #343434;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.thauritna-martyr-submission *,
+.thauritna-martyr-submission *::before,
+.thauritna-martyr-submission *::after {
+    box-sizing: border-box;
+}
+
+.thauritna-martyr-submission .thauritna-form-field {
+    margin-bottom: 22px;
+}
+
+.thauritna-martyr-submission label {
+    display: block;
+    margin-bottom: 9px;
+    color: #e5ded2;
+    font-weight: 600;
+}
+
+.thauritna-martyr-submission input,
+.thauritna-martyr-submission textarea,
+.thauritna-martyr-submission select {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    background: #222;
+    color: #f6f2ea;
+    border: 1px solid #414141;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.thauritna-martyr-submission textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.thauritna-martyr-submission input:focus,
+.thauritna-martyr-submission textarea:focus,
+.thauritna-martyr-submission select:focus {
+    outline: none;
+    border-color: #b69b72;
+    box-shadow: 0 0 0 2px rgb(182 155 114 / 20%);
+}
+
+.thauritna-martyr-submission .thauritna-submit-button {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #b69b72;
+    color: #171717;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.thauritna-martyr-submission .thauritna-submit-button:hover {
+    background: #c9ad82;
+}
+
+.thauritna-martyr-submission-status {
+    margin-bottom: 24px;
+    padding: 15px 18px;
+    border-radius: 6px;
+}
+
+.thauritna-martyr-submission .thauritna-success {
+    background: #1f5138;
+    color: #fff;
+}
+
+.thauritna-martyr-submission .thauritna-error {
+    background: #7a2929;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .thauritna-martyr-submission {
+        margin: 20px auto;
+        padding: 22px 18px;
+    }
+}

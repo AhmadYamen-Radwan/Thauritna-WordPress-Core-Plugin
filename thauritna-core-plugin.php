@@ -44,6 +44,26 @@ $storySubmissionAssets = new \Thauritna\Core\Submissions\Story\StorySubmissionAs
 $storySubmissionForm = new \Thauritna\Core\Submissions\Story\StorySubmissionForm();
 $storySubmissionShortcode = new \Thauritna\Core\Submissions\Story\StorySubmissionShortcode($storySubmissionForm);
 
+$martyrSubmissionHandler = new \Thauritna\Core\Submissions\Martyr\MartyrSubmissionHandler();
+$martyrSubmissionController = new \Thauritna\Core\Submissions\Martyr\MartyrSubmissionController($martyrSubmissionHandler);
+$martyrSubmissionAssets = new \Thauritna\Core\Submissions\Martyr\MartyrSubmissionAssets();
+$martyrSubmissionForm = new \Thauritna\Core\Submissions\Martyr\MartyrSubmissionForm();
+$martyrSubmissionShortcode = new \Thauritna\Core\Submissions\Martyr\MartyrSubmissionShortcode($martyrSubmissionForm);
+
+$missingPersonSubmissionHandler = new \Thauritna\Core\Submissions\MissingPerson\MissingPersonSubmissionHandler();
+
+$missingPersonSubmissionController = new \Thauritna\Core\Submissions\MissingPerson\MissingPersonSubmissionController(
+    $missingPersonSubmissionHandler
+);
+
+$missingPersonSubmissionAssets = new \Thauritna\Core\Submissions\MissingPerson\MissingPersonSubmissionAssets();
+
+$missingPersonSubmissionForm = new \Thauritna\Core\Submissions\MissingPerson\MissingPersonSubmissionForm();
+
+$missingPersonSubmissionShortcode = new \Thauritna\Core\Submissions\MissingPerson\MissingPersonSubmissionShortcode(
+    $missingPersonSubmissionForm
+);
+
 $storyMetaFields = new \Thauritna\Core\ContentTypes\Meta\Story\StoryMetaFields();
 $storyAuthorDisplay = new \Thauritna\Core\ContentTypes\Meta\Story\StoryAuthorDisplay();
 $storyAuthorRenderer = new \Thauritna\Core\ContentTypes\Meta\Story\StoryAuthorRenderer($storyAuthorDisplay);
@@ -55,12 +75,26 @@ $storyEditorAssets = new \Thauritna\Core\ContentTypes\Meta\Story\StoryEditorAsse
 $martyrMetaFields = new \Thauritna\Core\ContentTypes\Meta\Martyr\MartyrMetaFields();
 $missingPersonMetaFields = new \Thauritna\Core\ContentTypes\Meta\MissingPerson\MissingPersonMetaFields();
 
+$moderatorRole = new \Thauritna\Core\Core\Permissions\Roles\ModeratorRole();
+
+$userSubmissionList = new \Thauritna\Core\Submissions\User\UserSubmissionList();
+$userSubmissionRepository = new \Thauritna\Core\Submissions\User\UserSubmissionRepository();
+
+$userSubmissionsShortcode = new \Thauritna\Core\Submissions\User\UserSubmissionsShortcode($userSubmissionList,
+                                                                                          $userSubmissionRepository);
+
 $frontendServiceProvider = new \Thauritna\Core\Providers\FrontendServiceProvider($storyAuthorRenderer,
                                                                                  $storyEventRenderer);
 
 $submissionsServiceProvider = new \Thauritna\Core\Providers\SubmissionsServiceProvider($storySubmissionController,
                                                                                        $storySubmissionAssets,
-                                                                                       $storySubmissionShortcode);
+                                                                                       $storySubmissionShortcode,
+                                                                                       $martyrSubmissionController,
+                                                                                       $martyrSubmissionAssets,
+                                                                                       $martyrSubmissionShortcode,
+                                                                                       $missingPersonSubmissionController,
+                                                                                       $missingPersonSubmissionAssets,
+                                                                                       $missingPersonSubmissionShortcode);
 
 $contentTypesServiceProvider = new \Thauritna\Core\Providers\ContentTypesServiceProvider($customPostTypes,
                                                                                          $postTypeConfig,
@@ -69,11 +103,14 @@ $contentTypesServiceProvider = new \Thauritna\Core\Providers\ContentTypesService
                                                                                          $martyrMetaFields,
                                                                                          $missingPersonMetaFields);
 
+
+$submissionManagmentServiceProvider = new \Thauritna\Core\Providers\SubmissionManagmentServiceProvider($userSubmissionsShortcode);
+
 $plugin = new \Thauritna\Core\Core\Plugin([$contentTypesServiceProvider,
                                            $frontendServiceProvider,
                                            $submissionsServiceProvider,
-
-                                          ]);
+                                           $submissionManagmentServiceProvider],
+                                           $moderatorRole);
 
 
 $plugin->registerHook();
@@ -84,5 +121,5 @@ $plugin->registerHook();
 
 register_activation_hook(
 	__FILE__,
-	[\Thauritna\Core\Core\Plugin::class, 'activate']
+	[$plugin, 'activate']
 );

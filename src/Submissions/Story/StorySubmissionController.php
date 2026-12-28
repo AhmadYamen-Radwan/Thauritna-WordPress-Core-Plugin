@@ -56,7 +56,7 @@ final class StorySubmissionController
 			$event_location = null;
 		}
 
-		$result = $this->$storySubmissionHandler->submitStory(
+		$result = $this->storySubmissionHandler->submitStory(
 				['title' => $title,
 				 'content' => $content,
 				 'event_date' => $event_date,

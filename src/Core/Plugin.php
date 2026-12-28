@@ -4,11 +4,14 @@ declare(strict_types = 1);
 
 namespace Thauritna\Core\Core;
 
+use Thauritna\Core\Core\Permissions\Roles\ModeratorRole;
+
 final class Plugin
 {
 
     /** @var ServiceProviderInterface[] */
-	public function __construct(private array $providers) {}
+	public function __construct(private array $providers,
+	                            private ModeratorRole $moderatorRole) {}
 
 	/**
 	 * Register WordPress hooks.
@@ -40,8 +43,9 @@ final class Plugin
 	/**
 	 * Handle plugin activation
 	 */
-	public static function activate(): void
+	public function activate(): void
 	{
+	    $this->moderatorRole->register();
 		add_option(
 			'thauritna_core_version',
 			THAURITNA_CORE_VERSION
